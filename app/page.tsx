@@ -12,6 +12,9 @@ import Camp from '@/components/Camp'
 import Apply from '@/components/Apply'
 import Location from '@/components/Location'
 
+// no openGraph here: a page-level openGraph replaces the layout's whole block, image included
+export const metadata = { alternates: { canonical: '/' } }
+
 export default function Home() {
   return (
     <main id="main">

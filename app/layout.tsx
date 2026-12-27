@@ -13,47 +13,56 @@ const body = IBM_Plex_Sans({
 })
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-mono', display: 'swap' })
 
+const SITE = 'https://gsabioinfointernship.github.io'
+const TITLE = 'GSA Bioinformatics Internship in Dhaka, Bangladesh'
+const DESCRIPTION =
+  'A 6-month hybrid bioinformatics internship in Dhaka. Training in genomics, transcriptomics and data science, an independent research project, and expert mentorship.'
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://gsabioinfointernship.github.io'),
-  title: {
-    default: 'GSA Bioinformatics Internship — Training the Next Generation of Computational Biologists in Bangladesh',
-    template: '%s | GSA Bioinformatics Internship',
-  },
-  description:
-    'GSA Bioinformatics Internship — a 6-month hybrid program in Bangladesh, developed by DeepBio and CHIRAL Bangladesh, funded by GNOBB and ASI School of Life, on the cBLAST campus at the University of Dhaka. Meet our Cohort 02 interns. Hands-on training, expert mentorship, and publication-ready research.',
+  metadataBase: new URL(SITE),
+  title: { default: TITLE, template: '%s | GSA Bioinformatics Internship' },
+  description: DESCRIPTION,
   keywords: [
     'bioinformatics internship Bangladesh',
-    'GSA bioinformatics',
-    'GNOBB internship',
-    'computational biology training',
-    'bioinformatics cohort 2025',
-    'CHIRAL Bangladesh',
-    'DeepBio',
-    'life sciences research Bangladesh',
+    'GSA bioinformatics internship',
+    'bioinformatics training Dhaka',
+    'computational biology internship',
     'genomics internship',
     'transcriptomics training',
+    'cBLAST University of Dhaka',
+    'GNOBB',
+    'CHIRAL Bangladesh',
+    'DeepBio',
   ],
   authors: [{ name: 'GSA Bioinformatics Internship Team' }],
+  // A static PNG: the generated route was served without an image content type on GitHub Pages
   openGraph: {
-    title: 'GSA Bioinformatics Internship — Cohort 02',
-    description:
-      'A 6-month hybrid bioinformatics internship in Bangladesh. Hands-on research, expert mentorship from CHIRAL Bangladesh & DeepBio, and publication-ready projects. Meet our Cohort 02 interns.',
+    title: TITLE,
+    description: DESCRIPTION,
     type: 'website',
     locale: 'en_US',
-    url: 'https://gsabioinfointernship.github.io',
     siteName: 'GSA Bioinformatics Internship',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'GSA Bioinformatics Internship Program' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'GSA Bioinformatics Internship — Cohort 02',
-    description: '6-month hybrid bioinformatics internship in Bangladesh. Meet our Cohort 02 interns. Funded by GNOBB and ASI School of Life, on the cBLAST campus.',
-  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og.png'] },
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: 'GSA Bioinformatics Internship',
+  url: SITE,
+  logo: `${SITE}/logos/gsa-wide.png`,
+  description: DESCRIPTION,
+  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+  sameAs: ['https://github.com/gsabioinfointernship'],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2"

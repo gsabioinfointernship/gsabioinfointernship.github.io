@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Onboarding | GSA Bioinformatics Internship',
+  title: 'Onboarding guide',
+  alternates: { canonical: '/onboarding/' },
   description: 'Official onboarding guide for GSA Bioinformatics Internship — lab guidelines, good practices, GitHub workflow, and social media policy.',
 }
 
