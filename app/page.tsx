@@ -2,30 +2,32 @@ import Hero from '@/components/Hero'
 import About from '@/components/About'
 import Organizations from '@/components/Organizations'
 import ProgramHighlights from '@/components/ProgramHighlights'
+import Outputs from '@/components/Outputs'
 import Labs from '@/components/Labs'
-import Apply from '@/components/Apply'
 import Cohort02 from '@/components/Cohort02'
 import Cohort from '@/components/Cohort'
 import Mentors from '@/components/Mentors'
 import Gallery from '@/components/Gallery'
 import Camp from '@/components/Camp'
-import Footer from '@/components/Footer'
+import Apply from '@/components/Apply'
+import Location from '@/components/Location'
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main id="main">
       <Hero />
       <About />
       <Organizations />
       <ProgramHighlights />
+      <Outputs />
       <Labs />
-      <Apply />
       <Cohort02 />
       <Cohort />
       <Mentors />
       <Gallery />
       <Camp />
-      <Footer />
+      <Apply />
+      <Location />
     </main>
   )
 }

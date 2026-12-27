@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
-import { Camera, X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import Section from './Section'
 
 const conferencePhotos = [
   'BeautyPlus_20251221120540571_save.jpg',
@@ -42,219 +42,124 @@ const workshopPhotos = [
   '597801594_1157878006559472_3007094002852827582_n.jpg',
 ]
 
-type Tab = 'conference' | 'workshop'
+
+const cohort02Photos = Array.from({ length: 11 }, (_, i) => `c02-${String(i + 1).padStart(2, '0')}.jpg`)
+
+const albums = {
+  cohort02: { label: 'Cohort 02', path: '/GSA-C02-Internship/Photos/', photos: cohort02Photos },
+  conference: { label: 'Conference', path: '/GSA-C01-Internship/Conference_Photos/', photos: conferencePhotos },
+  workshop: { label: 'Workshops', path: '/GSA-C01-Internship/Workshop_Photos/', photos: workshopPhotos },
+}
+type Album = keyof typeof albums
 
 export default function Gallery() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const [headerVisible, setHeaderVisible] = useState(false)
-  const [activeTab, setActiveTab] = useState<Tab>('conference')
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null)
+  const [album, setAlbum] = useState<Album>('cohort02')
+  const [idx, setIdx] = useState<number | null>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
-  const photos = activeTab === 'conference' ? conferencePhotos : workshopPhotos
-  const basePath =
-    activeTab === 'conference'
-      ? '/GSA-C01-Internship/Conference_Photos/'
-      : '/GSA-C01-Internship/Workshop_Photos/'
+  const { label, path, photos } = albums[album]
+  const step = (d: 1 | -1) => setIdx((i) => (i === null ? i : (i + d + photos.length) % photos.length))
 
-  const allSrcs = photos.map((f) => `${basePath}${f}`)
-
-  const openLightbox = (idx: number) => {
-    setLightboxIdx(idx)
-    if (typeof window !== 'undefined') document.body.style.overflow = 'hidden'
-  }
-
-  const closeLightbox = () => {
-    setLightboxIdx(null)
-    if (typeof window !== 'undefined') document.body.style.overflow = ''
-  }
-
-  const navigate = (dir: 1 | -1) => {
-    setLightboxIdx((prev) => {
-      if (prev === null) return null
-      return (prev + dir + allSrcs.length) % allSrcs.length
-    })
-  }
-
-  // Header reveal
+  // Native dialog gives focus trap, Escape and focus return for free
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setHeaderVisible(true) },
-      { threshold: 0.1 }
-    )
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [])
-
-  // Keyboard navigation for lightbox
-  useEffect(() => {
-    if (lightboxIdx === null) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeLightbox()
-      if (e.key === 'ArrowRight') navigate(1)
-      if (e.key === 'ArrowLeft') navigate(-1)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [lightboxIdx, allSrcs.length])
+    const d = dialogRef.current
+    if (idx !== null && d && !d.open) d.showModal()
+  }, [idx])
 
   return (
-    <section
+    <Section
       id="gallery"
-      className="py-24 lg:py-32 relative"
-      style={{ background: 'rgba(6,13,26,0.5)' }}
-      ref={sectionRef}
+      title="Life inside the internship"
+      intro="Working sessions, workshops and conferences from both cohorts."
     >
-      <div className="absolute inset-0 bg-grid opacity-30 pointer-events-none" />
-
-      <div className="container-wide relative">
-        {/* Header */}
-        <div
-          className="text-center mb-10"
-          style={{
-            opacity: headerVisible ? 1 : 0,
-            transform: headerVisible ? 'translateY(0)' : 'translateY(24px)',
-            transition: 'opacity 0.7s ease, transform 0.7s ease',
-          }}
-        >
-          <div className="section-badge mb-5">
-            <Camera size={13} />
-            Photo Gallery
-          </div>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-5">
-            Life Inside the <span className="gradient-text">Internship</span>
-          </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Moments from our inaugural cohort — workshops, conferences, and the collaborative spirit
-            that defines the GSA experience.
-          </p>
-        </div>
-
-        {/* Tabs */}
-        <div
-          className="flex justify-center mb-10"
-          style={{
-            opacity: headerVisible ? 1 : 0,
-            transition: 'opacity 0.7s ease 0.15s',
-          }}
-        >
-          <div
-            className="flex gap-1 p-1 rounded-xl"
-            style={{
-              background: 'rgba(255,255,255,0.04)',
-              border: '1px solid rgba(255,255,255,0.06)',
-            }}
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Album">
+        {(Object.keys(albums) as Album[]).map((a) => (
+          <button
+            key={a}
+            type="button"
+            onClick={() => setAlbum(a)}
+            aria-pressed={album === a}
+            className={`min-h-11 rounded-md border px-5 font-semibold transition-colors ${
+              album === a ? 'border-leaf bg-leaf text-white' : 'border-ink/25 hover:border-ink'
+            }`}
           >
-            {(['conference', 'workshop'] as Tab[]).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-all ${
-                  activeTab === tab
-                    ? 'bg-cyan-500 text-white shadow-lg shadow-cyan-500/25'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {tab === 'conference' ? '🎓 Conference' : '🔬 Workshops'}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Grid — key forces remount on tab change so CSS animation retriggers */}
-        <div key={activeTab} className="columns-2 md:columns-3 lg:columns-4 gap-3 space-y-3">
-          {photos.map((filename, i) => (
-            <div
-              key={filename}
-              className="gallery-item break-inside-avoid"
-              style={{
-                animation: `galleryFadeIn 0.45s ease forwards`,
-                animationDelay: `${i * 35}ms`,
-                opacity: 0,
-              }}
-              onClick={() => openLightbox(i)}
-              role="button"
-              aria-label={`View photo ${i + 1}`}
-              tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && openLightbox(i)}
-            >
-              <div
-                className="relative"
-                style={{ paddingBottom: `${58 + (i % 3) * 14}%` }}
-              >
-                <Image
-                  src={`${basePath}${filename}`}
-                  alt={`${activeTab === 'conference' ? 'Conference' : 'Workshop'} photo ${i + 1}`}
-                  fill
-                  className="object-cover"
-                  unoptimized
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-8">
-          <p className="text-slate-500 text-sm font-mono">
-            {photos.length} photos &middot; click to expand
-          </p>
-        </div>
+            {albums[a].label} ({albums[a].photos.length})
+          </button>
+        ))}
       </div>
 
-      {/* Lightbox */}
-      {lightboxIdx !== null && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center"
-          style={{ background: 'rgba(0,0,0,0.93)' }}
-          onClick={closeLightbox}
-        >
-          <button
-            className="absolute top-4 right-4 p-2 text-white hover:text-cyan-400 transition-colors z-10"
-            onClick={closeLightbox}
-            aria-label="Close"
-          >
-            <X size={28} />
-          </button>
+      <ul key={album} className="mt-6 columns-2 gap-3 md:columns-3">
+        {photos.map((file, i) => (
+          <li key={file} className="mb-3 break-inside-avoid">
+            <button type="button" onClick={() => setIdx(i)} className="block w-full overflow-hidden rounded-lg bg-leaf-wash">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={path + file}
+                alt={`${label} photo ${i + 1} of ${photos.length}`}
+                loading="lazy"
+                decoding="async"
+                className="w-full transition-opacity hover:opacity-90"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
 
-          <button
-            className="absolute left-3 top-1/2 -translate-y-1/2 p-3 text-white hover:text-cyan-400 transition-colors z-10"
-            onClick={(e) => { e.stopPropagation(); navigate(-1) }}
-            aria-label="Previous"
-          >
-            <ChevronLeft size={36} />
-          </button>
-
-          <button
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-3 text-white hover:text-cyan-400 transition-colors z-10"
-            onClick={(e) => { e.stopPropagation(); navigate(1) }}
-            aria-label="Next"
-          >
-            <ChevronRight size={36} />
-          </button>
-
-          <div
-            className="relative w-full max-w-5xl mx-20 flex items-center justify-center"
-            style={{ maxHeight: '88vh' }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={allSrcs[lightboxIdx]}
-              alt="Gallery photo"
-              style={{
-                maxWidth: '100%',
-                maxHeight: '88vh',
-                objectFit: 'contain',
-                borderRadius: '12px',
-              }}
-            />
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-slate-400 text-xs font-mono bg-black/50 px-3 py-1 rounded-full">
-              {lightboxIdx + 1} / {allSrcs.length}
+      <dialog
+        ref={dialogRef}
+        aria-label={`${label} photos`}
+        onClose={() => setIdx(null)}
+        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') step(1)
+          if (e.key === 'ArrowLeft') step(-1)
+        }}
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-ink/95 p-0 text-white backdrop:bg-ink"
+      >
+        {idx !== null && (
+          <div className="flex h-full flex-col">
+            <div className="flex items-center justify-between px-3 py-2">
+              <p className="px-2 font-mono text-sm">
+                {idx + 1} / {photos.length}
+              </p>
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.close()}
+                aria-label="Close"
+                className="flex h-11 w-11 items-center justify-center rounded-md hover:bg-white/10"
+              >
+                <X size={26} />
+              </button>
+            </div>
+            <div className="flex min-h-0 flex-1 items-center justify-center px-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={path + photos[idx]}
+                alt={`${label} photo ${idx + 1} of ${photos.length}`}
+                className="max-h-full max-w-full rounded-md object-contain"
+              />
+            </div>
+            <div className="flex justify-center gap-3 py-3">
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label="Previous photo"
+                className="flex h-12 w-16 items-center justify-center rounded-md hover:bg-white/10"
+              >
+                <ChevronLeft size={30} />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label="Next photo"
+                className="flex h-12 w-16 items-center justify-center rounded-md hover:bg-white/10"
+              >
+                <ChevronRight size={30} />
+              </button>
             </div>
           </div>
-        </div>
-      )}
-
-    </section>
+        )}
+      </dialog>
+    </Section>
   )
 }

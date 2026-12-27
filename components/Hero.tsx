@@ -1,180 +1,101 @@
-'use client'
-
 import Image from 'next/image'
-import { ArrowDown, Microscope, Network, FlaskConical } from 'lucide-react'
+import Link from 'next/link'
+
+// Illustrative multiple sequence alignment: one reference, four rows with a few variants.
+const REF = 'ATGGCGTCAGGTACCTTAGCGATCGGCTAAGCTTGCAACGTTAGGCCATGAACGTCTGATTC'
+const VARIANTS: Record<number, string>[] = [
+  {},
+  { 7: 'T', 23: 'G', 41: 'A' },
+  { 7: 'T', 15: '-', 16: '-', 48: 'C' },
+  { 23: 'G', 30: 'T', 48: 'C', 55: 'A' },
+  { 3: 'A', 30: 'T', 41: 'A' },
+]
+
+const variantStyle: Record<string, string> = {
+  A: 'bg-nt-a text-white',
+  C: 'bg-nt-c text-white',
+  G: 'bg-nt-g text-white',
+  T: 'bg-nt-t text-white',
+  '-': 'bg-line text-muted',
+}
+
+// w/h are the files' real pixel sizes; logos are wordmarks, so they are sized by height
+const orgs = [
+  { src: '/logos/DeepBioLogo.png', name: 'DeepBio Limited', w: 707, h: 353 },
+  { src: '/logos/chiral-wide.jpg', name: 'CHIRAL Bangladesh', w: 800, h: 400 },
+  { src: '/logos/GNOBB.png', name: 'GNOBB', w: 225, h: 225 },
+  { src: '/logos/asi-wide.png', name: 'ASI School of Life', w: 877, h: 401 },
+  { src: '/logos/cBLAST.jpg', name: 'cBLAST', w: 210, h: 80 },
+]
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center animated-bg overflow-hidden">
-      {/* CSS orb background — zero JS, mobile-safe */}
-      <div
-        className="hero-orb-1 absolute rounded-full pointer-events-none"
-        style={{
-          width: 600,
-          height: 600,
-          top: '-10%',
-          right: '-5%',
-          background: 'radial-gradient(circle, rgba(6,182,212,0.18) 0%, transparent 70%)',
-          filter: 'blur(40px)',
-        }}
-        aria-hidden
-      />
-      <div
-        className="hero-orb-2 absolute rounded-full pointer-events-none"
-        style={{
-          width: 500,
-          height: 500,
-          bottom: '-15%',
-          left: '-10%',
-          background: 'radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%)',
-          filter: 'blur(50px)',
-        }}
-        aria-hidden
-      />
-      <div
-        className="hero-orb-3 absolute rounded-full pointer-events-none"
-        style={{
-          width: 400,
-          height: 400,
-          top: '40%',
-          left: '40%',
-          background: 'radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%)',
-          filter: 'blur(60px)',
-        }}
-        aria-hidden
-      />
+    <section aria-labelledby="hero-title" className="overflow-hidden">
+      <div className="wrap pb-10 pt-14 sm:pt-20">
+        <p className="flex items-center gap-2 font-medium text-muted">
+          <span className="h-2.5 w-2.5 rounded-full bg-signal" aria-hidden />
+          Cohort 03 applications: 31 December 2026 to 10 January 2027
+        </p>
 
-      {/* Grid overlay */}
-      <div className="absolute inset-0 bg-grid opacity-50 pointer-events-none" aria-hidden />
+        <h1
+          id="hero-title"
+          className="mt-5 max-w-5xl text-balance font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"
+        >
+          Six months inside real bioinformatics research.
+        </h1>
 
-      {/* Radial vignette */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 70% at 50% 50%, transparent 0%, rgba(3,7,18,0.7) 100%)',
-        }}
-        aria-hidden
-      />
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
+          The GSA Bioinformatics Internship is a hybrid program in Dhaka. Interns train in genomics,
+          transcriptomics and data science, then carry out their own research project with a mentor.
+        </p>
 
-      {/* Content */}
-      <div className="container-wide relative z-10 pt-28 sm:pt-32 pb-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-
-          {/* ── Left: Copy ── */}
-          <div>
-            <div className="section-badge mb-6">
-              <FlaskConical size={13} />
-              GNOBB &middot; SPSB &middot; ASI School of Life
-            </div>
-
-            <h1 className="font-display font-bold text-4xl sm:text-5xl xl:text-6xl leading-[1.06] tracking-tight mb-5">
-              <span className="text-white">GSA </span>
-              <span className="gradient-text">Bioinformatics</span>
-              <br />
-              <span className="text-white">Internship</span>
-            </h1>
-
-            <p className="text-slate-400 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
-              A 6-month hybrid program bridging theoretical education and
-              real-world research in life sciences — integrating{' '}
-              <span className="text-cyan-300 font-medium">bioinformatics</span>,{' '}
-              <span className="text-emerald-300 font-medium">data science</span>, and{' '}
-              <span className="text-violet-300 font-medium">molecular biology</span>.
-            </p>
-
-            <div className="flex flex-wrap gap-3 mb-10">
-              <a href="#cohort-c02" className="btn-primary">
-                <Microscope size={16} />
-                Meet Cohort C02
-              </a>
-              <a href="#cohort" className="btn-outline">
-                <Network size={16} />
-                Cohort C01
-              </a>
-            </div>
-
-            {/* Stat strip */}
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/5">
-              {[
-                { val: '6', label: 'Months', sub: 'Hybrid format' },
-                { val: '5+', label: 'Interns', sub: 'Cohort C01' },
-                { val: '3', label: 'Orgs', sub: 'Collaborating' },
-              ].map((s) => (
-                <div key={s.label} className="border-l-2 border-cyan-500/25 pl-3">
-                  <div className="text-2xl sm:text-3xl font-bold gradient-text-cyan leading-none">
-                    {s.val}
-                  </div>
-                  <div className="text-white text-xs sm:text-sm font-semibold mt-1">{s.label}</div>
-                  <div className="text-slate-500 text-xs hidden sm:block">{s.sub}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* ── Right: Logo visual (desktop only) ── */}
-          <div className="hidden lg:flex relative justify-center items-center">
-            {/* Glow blob */}
-            <div
-              className="absolute rounded-full blur-3xl pointer-events-none"
-              style={{
-                width: 360,
-                height: 360,
-                background:
-                  'radial-gradient(circle, rgba(6,182,212,0.2) 0%, rgba(16,185,129,0.1) 60%, transparent 100%)',
-              }}
-              aria-hidden
-            />
-
-            {/* Central card */}
-            <div className="relative glass rounded-3xl p-8 glow-cyan animate-float">
-              <Image
-                src="/logos/GSABioinformaticsInternship.png"
-                alt="GSA Bioinformatics Internship"
-                width={240}
-                height={240}
-                className="object-contain"
-                unoptimized
-                priority
-              />
-            </div>
-
-            {/* Floating org logos — safe absolute positions */}
-            <div className="absolute -top-5 -right-2 glass rounded-xl p-2.5 animate-float-delayed shadow-lg">
-              <Image src="/logos/GNOBB.png" alt="GNOBB" width={48} height={48} className="object-contain" unoptimized />
-            </div>
-            <div className="absolute -bottom-5 -right-2 glass rounded-xl p-2.5 animate-float-slow shadow-lg">
-              <Image src="/logos/SPSB.png" alt="SPSB" width={48} height={48} className="object-contain" unoptimized />
-            </div>
-            <div className="absolute top-1/2 -translate-y-1/2 -left-8 glass rounded-xl p-2.5 animate-float-delayed shadow-lg">
-              <Image src="/logos/ASISchoolofLife.png" alt="ASI" width={48} height={48} className="object-contain" unoptimized />
-            </div>
-          </div>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/#apply" className="btn-solid">
+            Apply for cohort 03
+          </Link>
+          <Link href="/#cohort-c02" className="btn-line">
+            Meet cohort 02
+          </Link>
         </div>
+      </div>
 
-        {/* Mobile: logo strip (shows only on < lg) */}
-        <div className="flex lg:hidden items-center justify-center gap-4 mt-10 flex-wrap">
-          {[
-            { src: '/logos/GNOBB.png', alt: 'GNOBB' },
-            { src: '/logos/SPSB.png', alt: 'SPSB' },
-            { src: '/logos/ASISchoolofLife.png', alt: 'ASI' },
-          ].map((org) => (
-            <div key={org.alt} className="glass rounded-xl p-2.5">
-              <Image src={org.src} alt={org.alt} width={44} height={44} className="object-contain" unoptimized />
+      {/* Alignment runs off the right edge on purpose */}
+      <div className="wrap" aria-hidden>
+        <div className="space-y-1 font-mono text-sm font-medium">
+          {VARIANTS.map((row, r) => (
+            <div key={r} className="flex gap-1 whitespace-nowrap">
+              {REF.split('').map((ref, i) => {
+                const base = row[i]
+                return (
+                  <span
+                    key={i}
+                    className={`flex h-8 w-7 flex-shrink-0 items-center justify-center rounded-sm ${
+                      base ? variantStyle[base] : 'bg-surface text-ink/45'
+                    }`}
+                  >
+                    {base ?? ref}
+                  </span>
+                )
+              })}
             </div>
           ))}
         </div>
       </div>
 
-      {/* Scroll cue */}
-      <a
-        href="#about"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-slate-500 hover:text-cyan-400 transition-colors animate-bounce"
-        aria-label="Scroll to About"
-      >
-        <span className="text-[0.6rem] font-mono uppercase tracking-widest">Scroll</span>
-        <ArrowDown size={16} />
-      </a>
+      <div className="wrap pb-16 pt-4">
+        <p className="text-sm text-muted">
+          A multiple sequence alignment, the kind of data interns learn to read. Coloured cells
+          differ from the first row.
+        </p>
+
+        <ul aria-label="Partner organizations" className="mt-10 flex flex-wrap items-center gap-3">
+          {orgs.map((o) => (
+            <li key={o.name} className="flex h-20 items-center rounded-lg border border-line bg-white px-5">
+              <Image src={o.src} alt={o.name} width={o.w} height={o.h} className="h-12 w-auto" unoptimized />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

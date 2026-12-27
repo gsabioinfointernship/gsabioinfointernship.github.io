@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { BookOpen, Users, Github, MessageSquare, CheckCircle2, AlertTriangle, Clock } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Onboarding | GSA Bioinformatics Internship',
@@ -9,10 +8,6 @@ export const metadata: Metadata = {
 const sections = [
   {
     id: 'lab-guidelines',
-    icon: Users,
-    color: '#06b6d4',
-    colorBg: 'rgba(6,182,212,0.08)',
-    colorBorder: 'rgba(6,182,212,0.2)',
     title: 'Lab Guidelines',
     subtitle: 'Expectations, communication & meeting structure',
     blocks: [
@@ -50,10 +45,6 @@ const sections = [
   },
   {
     id: 'good-practices',
-    icon: CheckCircle2,
-    color: '#10b981',
-    colorBg: 'rgba(16,185,129,0.08)',
-    colorBorder: 'rgba(16,185,129,0.2)',
     title: 'Good Practices',
     subtitle: 'Reproducibility, code quality & data stewardship',
     blocks: [
@@ -99,10 +90,6 @@ const sections = [
   },
   {
     id: 'github',
-    icon: Github,
-    color: '#8b5cf6',
-    colorBg: 'rgba(139,92,246,0.08)',
-    colorBorder: 'rgba(139,92,246,0.2)',
     title: 'GitHub Guidelines',
     subtitle: 'Workflow, branching & collaboration',
     blocks: [
@@ -142,10 +129,6 @@ const sections = [
   },
   {
     id: 'social-media',
-    icon: MessageSquare,
-    color: '#f59e0b',
-    colorBg: 'rgba(245,158,11,0.08)',
-    colorBorder: 'rgba(245,158,11,0.2)',
     title: 'Social Media Policy',
     subtitle: 'Professional conduct & representation',
     blocks: [
@@ -179,118 +162,59 @@ const sections = [
   },
 ]
 
+const repo = 'https://github.com/gsabioinfointernship/onboarding'
+
 export default function OnboardingPage() {
   return (
-    <main className="min-h-screen" style={{ background: '#030712' }}>
-      {/* Header */}
-      <div
-        className="relative pt-28 pb-16 text-center overflow-hidden"
-        style={{
-          background: 'linear-gradient(180deg, rgba(6,182,212,0.06) 0%, transparent 100%)',
-          borderBottom: '1px solid rgba(6,182,212,0.08)',
-        }}
-      >
-        <div className="absolute inset-0 bg-grid opacity-30 pointer-events-none" />
-        <div className="container-wide relative">
-          <div className="section-badge mb-5 mx-auto w-fit">
-            <BookOpen size={13} />
-            Intern Onboarding
-          </div>
-          <h1 className="font-display font-bold text-4xl md:text-5xl text-white mb-4">
-            Welcome to <span className="gradient-text">GSA Internship</span>
-          </h1>
-          <p className="text-slate-400 text-lg max-w-xl mx-auto">
-            Everything you need to get started — lab expectations, coding standards, GitHub workflow, and conduct guidelines.
-          </p>
-          <a
-            href="https://github.com/gsabioinfointernship/onboarding"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-6 text-sm text-slate-500 hover:text-cyan-400 transition-colors font-mono"
-          >
-            <Github size={14} />
-            github.com/gsabioinfointernship/onboarding
-          </a>
-        </div>
+    <main id="main">
+      <div className="wrap pb-12 pt-14 sm:pt-20">
+        <h1 className="max-w-4xl text-balance font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+          Intern onboarding guide
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
+          Lab expectations, coding standards, GitHub workflow and conduct guidelines. These evolve
+          over time; the{' '}
+          <a href={repo} target="_blank" rel="noopener noreferrer" className="link">
+            GitHub repository
+          </a>{' '}
+          has the latest version. Questions go to #general on Slack.
+        </p>
       </div>
 
-      {/* Sections */}
-      <div className="container-wide py-16 space-y-10">
-        {sections.map((section) => {
-          const Icon = section.icon
-          return (
-            <div
-              key={section.id}
-              id={section.id}
-              className="rounded-2xl overflow-hidden"
-              style={{ border: `1px solid ${section.colorBorder}`, background: section.colorBg }}
-            >
-              {/* Section header */}
-              <div
-                className="px-8 py-6 flex items-center gap-4"
-                style={{ borderBottom: `1px solid ${section.colorBorder}` }}
-              >
-                <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: `${section.color}20`, border: `1px solid ${section.color}40` }}
-                >
-                  <Icon size={20} color={section.color} />
-                </div>
-                <div>
-                  <h2 className="text-white font-bold text-xl">{section.title}</h2>
-                  <p className="text-slate-500 text-sm">{section.subtitle}</p>
-                </div>
-              </div>
+      <div className="wrap grid gap-10 border-t border-line py-12 lg:grid-cols-12 lg:gap-12">
+        <nav aria-label="On this page" className="lg:col-span-3">
+          <ul className="space-y-1 lg:sticky lg:top-24">
+            {sections.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="flex min-h-10 items-center font-medium text-muted hover:text-leaf">
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-              {/* Blocks */}
-              <div className="p-8 grid md:grid-cols-2 gap-8">
-                {section.blocks.map((block) => (
-                  <div key={block.heading}>
-                    <h3
-                      className="text-sm font-bold uppercase tracking-widest mb-4"
-                      style={{ color: section.color }}
-                    >
-                      {block.heading}
-                    </h3>
-                    <ul className="space-y-2.5">
-                      {block.items.map((item, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <div
-                            className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-2"
-                            style={{ background: section.color }}
-                          />
-                          <span className="text-slate-300 text-sm leading-relaxed">{item}</span>
-                        </li>
+        <div className="space-y-16 lg:col-span-9">
+          {sections.map((s) => (
+            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
+              <h2 id={`${s.id}-title`} className="font-display text-3xl font-semibold tracking-tight">
+                {s.title}
+              </h2>
+              <p className="mt-1 text-lg text-muted">{s.subtitle}</p>
+              <div className="mt-6 grid gap-x-10 gap-y-8 md:grid-cols-2">
+                {s.blocks.map((b) => (
+                  <div key={b.heading} className="border-t-2 border-leaf pt-4">
+                    <h3 className="text-lg font-semibold">{b.heading}</h3>
+                    <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-leaf">
+                      {b.items.map((item) => (
+                        <li key={item}>{item}</li>
                       ))}
                     </ul>
                   </div>
                 ))}
               </div>
-            </div>
-          )
-        })}
-
-        {/* Footer notice */}
-        <div
-          className="rounded-xl p-5 flex items-start gap-3"
-          style={{ background: 'rgba(245,158,11,0.07)', border: '1px solid rgba(245,158,11,0.2)' }}
-        >
-          <AlertTriangle size={18} color="#f59e0b" className="flex-shrink-0 mt-0.5" />
-          <div>
-            <p className="text-amber-300 text-sm font-semibold mb-1">Living Document</p>
-            <p className="text-slate-400 text-sm">
-              These guidelines evolve over time. Check the{' '}
-              <a
-                href="https://github.com/gsabioinfointernship/onboarding"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-cyan-400 hover:underline"
-              >
-                GitHub repository
-              </a>{' '}
-              for the latest version. Questions? Reach out via Slack #general.
-            </p>
-          </div>
+            </section>
+          ))}
         </div>
       </div>
     </main>

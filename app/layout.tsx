@@ -1,19 +1,17 @@
 import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Bricolage_Grotesque, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
 import './globals.css'
 
-const inter = Inter({
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
+const body = IBM_Plex_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600'],
+  variable: '--font-body',
   display: 'swap',
 })
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-space-grotesk',
-  display: 'swap',
-})
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-mono', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://gsabioinfointernship.github.io'),
@@ -22,7 +20,7 @@ export const metadata: Metadata = {
     template: '%s | GSA Bioinformatics Internship',
   },
   description:
-    'GSA Bioinformatics Internship — a 6-month hybrid program in Bangladesh by GNOBB, ASI School of Life, and SPSB. Meet our Cohort 02 interns. Hands-on training, expert mentorship, and publication-ready research.',
+    'GSA Bioinformatics Internship — a 6-month hybrid program in Bangladesh, developed by DeepBio and CHIRAL Bangladesh, funded by GNOBB and ASI School of Life, on the cBLAST campus at the University of Dhaka. Meet our Cohort 02 interns. Hands-on training, expert mentorship, and publication-ready research.',
   keywords: [
     'bioinformatics internship Bangladesh',
     'GSA bioinformatics',
@@ -48,19 +46,23 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'GSA Bioinformatics Internship — Cohort 02',
-    description: '6-month hybrid bioinformatics internship in Bangladesh. Meet our Cohort 02 interns — GNOBB · SPSB · ASI',
+    description: '6-month hybrid bioinformatics internship in Bangladesh. Meet our Cohort 02 interns. Funded by GNOBB and ASI School of Life, on the cBLAST campus.',
   },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
-    >
-      <body className={`${inter.className} antialiased`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
         <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   )

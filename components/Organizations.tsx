@@ -1,171 +1,91 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
 import Image from 'next/image'
-import { Building2 } from 'lucide-react'
+import Section from './Section'
 
-const hosts = [
-  {
-    name: 'Global Network of Bangladeshi Biotechnologists',
-    abbr: 'GNOBB',
-    logo: '/logos/GNOBB.png',
-    desc: 'A global network connecting Bangladeshi biotechnologists worldwide, fostering collaboration and knowledge exchange in life sciences.',
-    role: 'Host Organization',
-    color: '#06b6d4',
-  },
-  {
-    name: 'Society for the Popularization of Science, Bangladesh',
-    abbr: 'SPSB',
-    logo: '/logos/SPSB.png',
-    desc: 'Promoting scientific literacy and public engagement with science across Bangladesh through education and outreach programs.',
-    role: 'Host Organization',
-    color: '#10b981',
-  },
-  {
-    name: 'ASI School of Life',
-    abbr: 'ASI',
-    logo: '/logos/ASISchoolofLife.png',
-    desc: 'An academic institution dedicated to life science education and training, providing foundational and advanced coursework in biology.',
-    role: 'Host Organization',
-    color: '#8b5cf6',
-  },
-]
+type Org = { name: string; abbr: string; logo: string; desc: string; role?: string }
 
-const partners = [
-  {
-    name: 'Big Bioinformatics Lab, CHIRAL Bangladesh',
-    abbr: 'CHIRAL',
-    logo: '/logos/chiral_logo.jpg',
-    desc: 'A dedicated bioinformatics research lab providing core training, mentorship, and collaborative research support for program participants.',
-    role: 'Core Training & Research Partner',
-    color: '#f59e0b',
-  },
+const developers: Org[] = [
   {
     name: 'DeepBio Limited',
     abbr: 'DeepBio',
     logo: '/logos/DeepBioLogo.png',
     desc: 'A bioinformatics and AI-driven life science company contributing industry expertise, real-world research projects, and mentorship.',
-    role: 'Research & Industry Partner',
-    color: '#ec4899',
   },
   {
-    name: 'DeepBio Academy',
-    abbr: 'DeepBio Academy',
-    logo: '/logos/DeepBioLogo.png',
-    desc: 'The educational arm of DeepBio — providing structured bioinformatics training, online learning resources, and career development pathways for aspiring researchers.',
-    role: 'Training & Education Partner',
-    color: '#a855f7',
+    name: 'CHIRAL Bangladesh',
+    abbr: 'CHIRAL',
+    logo: '/logos/chiral-wide.jpg',
+    desc: 'A dedicated bioinformatics research lab providing core training, mentorship, and collaborative research support for program participants.',
   },
 ]
 
-export default function Organizations() {
-  const sectionRef = useRef<HTMLDivElement>(null)
+const funders: Org[] = [
+  {
+    name: 'Global Network of Bangladeshi Biotechnologists',
+    abbr: 'GNOBB',
+    logo: '/logos/GNOBB.png',
+    desc: 'A global network connecting Bangladeshi biotechnologists worldwide, fostering collaboration and knowledge exchange in life sciences.',
+  },
+  {
+    name: 'ASI School of Life',
+    abbr: 'ASI',
+    logo: '/logos/asi-wide.png',
+    desc: 'An academic institution dedicated to life science education and training, providing foundational and advanced coursework in biology.',
+  },
+]
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll('.reveal').forEach((el, i) => {
-              setTimeout(() => el.classList.add('visible'), i * 110)
-            })
-          }
-        })
-      },
-      { threshold: 0.1 }
-    )
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [])
+const campus: Org[] = [
+  {
+    name: 'Centre for Bioinformatics Learning Advancement and Systematics Training',
+    abbr: 'cBLAST',
+    logo: '/logos/cBLAST.jpg',
+    desc: 'A University of Dhaka centre for bioinformatics learning and training. cBLAST provides the campus where interns work.',
+  },
+]
 
+function OrgList({ heading, orgs }: { heading: string; orgs: Org[] }) {
   return (
-    <section
-      className="py-24 lg:py-32 relative"
-      style={{ background: 'rgba(6,13,26,0.7)' }}
-      ref={sectionRef}
+    <div>
+      <h3 className="font-display text-xl font-semibold">{heading}</h3>
+      <ul className="mt-4">
+        {orgs.map((org) => (
+          <li key={org.abbr} className="flex flex-col gap-4 border-t border-line py-6 sm:flex-row sm:gap-6">
+            <Image
+              src={org.logo}
+              alt=""
+              width={160}
+              height={80}
+              className="h-20 w-40 flex-shrink-0 rounded-lg border border-line bg-white object-contain p-3"
+              unoptimized
+            />
+            <div>
+              <h4 className="text-lg font-semibold leading-snug">
+                {org.name}
+                {org.abbr !== org.name && !org.name.includes(org.abbr) && (
+                  <span className="font-normal text-muted"> ({org.abbr})</span>
+                )}
+              </h4>
+              {org.role && <p className="mt-0.5 text-sm font-medium text-leaf">{org.role}</p>}
+              <p className="mt-2 max-w-prose leading-relaxed text-muted">{org.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default function Organizations() {
+  return (
+    <Section
+      id="organizations"
+      title="Who is behind it"
+      intro="Five organizations, each with a clear part: two built and teach the program, two fund it, one gives it a home."
     >
-      <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none" />
-
-      <div className="container-wide relative">
-        {/* Header */}
-        <div className="text-center mb-14 reveal">
-          <div className="section-badge mb-5">
-            <Building2 size={13} />
-            Organizations
-          </div>
-          <h2 className="font-display font-bold text-4xl md:text-5xl text-white mb-5">
-            The <span className="gradient-text">Collaborative Force</span> Behind GSA
-          </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Three host organizations and three research partners unite to deliver a world-class
-            bioinformatics training experience.
-          </p>
-        </div>
-
-        {/* Host organizations */}
-        <div className="mb-5 reveal">
-          <p className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-4">
-            Host Organizations
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {hosts.map((org, i) => (
-              <div key={org.abbr} className="reveal card p-6 flex flex-col h-full" style={{ transitionDelay: `${i * 100}ms` }}>
-                <div className="flex items-start gap-4 mb-4">
-                  <div
-                    className="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center"
-                    style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
-                  >
-                    <Image src={org.logo} alt={org.abbr} width={48} height={48} className="object-contain" unoptimized />
-                  </div>
-                  <div>
-                    <div
-                      className="tag text-xs mb-2"
-                      style={{ background: `${org.color}18`, color: org.color, border: `1px solid ${org.color}30` }}
-                    >
-                      {org.role}
-                    </div>
-                    <h3 className="text-white font-semibold text-sm leading-snug">{org.name}</h3>
-                  </div>
-                </div>
-                <p className="text-slate-400 text-sm leading-relaxed flex-1">{org.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="divider my-10" />
-
-        {/* Partner organizations */}
-        <div className="reveal">
-          <p className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-4">
-            Research &amp; Training Partners
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {partners.map((org, i) => (
-              <div key={org.abbr} className="reveal card p-6 flex flex-col h-full" style={{ transitionDelay: `${i * 120}ms` }}>
-                <div className="flex items-start gap-4 mb-4">
-                  <div
-                    className="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center"
-                    style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
-                  >
-                    <Image src={org.logo} alt={org.abbr} width={48} height={48} className="object-contain" unoptimized />
-                  </div>
-                  <div>
-                    <div
-                      className="tag text-xs mb-2"
-                      style={{ background: `${org.color}18`, color: org.color, border: `1px solid ${org.color}30` }}
-                    >
-                      {org.role}
-                    </div>
-                    <h3 className="text-white font-semibold text-sm leading-snug">{org.name}</h3>
-                  </div>
-                </div>
-                <p className="text-slate-400 text-sm leading-relaxed flex-1">{org.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      <div className="space-y-12">
+        <OrgList heading="Developed and taught by" orgs={developers} />
+        <OrgList heading="Funded by" orgs={funders} />
+        <OrgList heading="Campus provided by" orgs={campus} />
       </div>
-    </section>
+    </Section>
   )
 }

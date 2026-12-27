@@ -16,7 +16,7 @@ export default function OGImage() {
           flexDirection: 'column',
           alignItems: 'flex-start',
           justifyContent: 'flex-end',
-          background: '#030712',
+          background: '#F7F9F6',
           padding: '64px',
           position: 'relative',
           fontFamily: 'sans-serif',
@@ -28,7 +28,7 @@ export default function OGImage() {
             position: 'absolute',
             inset: 0,
             background:
-              'radial-gradient(ellipse 80% 60% at 80% 20%, rgba(6,182,212,0.18) 0%, rgba(16,185,129,0.10) 40%, transparent 70%)',
+              'transparent',
           }}
         />
 
@@ -38,7 +38,7 @@ export default function OGImage() {
             position: 'absolute',
             inset: 0,
             backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
+              'linear-gradient(rgba(0,106,78,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,106,78,0.06) 1px, transparent 1px)',
             backgroundSize: '60px 60px',
           }}
         />
@@ -53,7 +53,7 @@ export default function OGImage() {
             gap: 10,
           }}
         >
-          {['GNOBB', 'SPSB', 'ASI School of Life'].map((org) => (
+          {['GNOBB', 'cBLAST', 'ASI School of Life'].map((org) => (
             <div
               key={org}
               style={{
@@ -61,9 +61,9 @@ export default function OGImage() {
                 borderRadius: 20,
                 fontSize: 13,
                 fontWeight: 600,
-                color: '#94a3b8',
-                background: 'rgba(255,255,255,0.06)',
-                border: '1px solid rgba(255,255,255,0.1)',
+                color: '#10231D',
+                background: '#FFFFFF',
+                border: '1px solid #D9E0DB',
                 display: 'flex',
               }}
             >
@@ -81,8 +81,8 @@ export default function OGImage() {
             marginBottom: 20,
             padding: '6px 16px',
             borderRadius: 20,
-            background: 'rgba(6,182,212,0.12)',
-            border: '1px solid rgba(6,182,212,0.3)',
+            background: '#FFFFFF',
+            border: '1px solid #D9E0DB',
           }}
         >
           <div
@@ -90,12 +90,12 @@ export default function OGImage() {
               width: 8,
               height: 8,
               borderRadius: '50%',
-              background: '#10b981',
+              background: '#C8202C',
               display: 'flex',
             }}
           />
-          <span style={{ color: '#34d399', fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>
-            COHORT 02 — APPLICATIONS OPEN
+          <span style={{ color: '#10231D', fontSize: 16, fontWeight: 700 }}>
+            Cohort 02 is underway
           </span>
         </div>
 
@@ -110,14 +110,10 @@ export default function OGImage() {
             flexDirection: 'column',
           }}
         >
-          <span style={{ color: '#ffffff' }}>GSA Bioinformatics</span>
+          <span style={{ color: '#10231D' }}>GSA Bioinformatics</span>
           <span
             style={{
-              background: 'linear-gradient(90deg, #06b6d4, #10b981)',
-              backgroundClip: 'text',
-              color: 'transparent',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
+              color: '#006A4E',
             }}
           >
             Internship Program
@@ -128,14 +124,14 @@ export default function OGImage() {
         <div
           style={{
             fontSize: 22,
-            color: '#94a3b8',
+            color: '#4F6059',
             marginBottom: 36,
             maxWidth: 700,
             lineHeight: 1.5,
             display: 'flex',
           }}
         >
-          6-month hybrid program · Hands-on research · Expert mentorship · Dhaka, Bangladesh
+          A 6-month hybrid program in Dhaka: hands-on research with expert mentorship.
         </div>
 
         {/* Bottom row */}
@@ -144,16 +140,16 @@ export default function OGImage() {
             style={{
               padding: '12px 28px',
               borderRadius: 12,
-              background: 'linear-gradient(135deg, #059669, #06b6d4)',
+              background: '#006A4E',
               color: '#ffffff',
               fontSize: 18,
               fontWeight: 700,
               display: 'flex',
             }}
           >
-            Cohort 02 — Now Underway
+            Meet cohort 02
           </div>
-          <span style={{ color: '#475569', fontSize: 16, display: 'flex' }}>
+          <span style={{ color: '#4F6059', fontSize: 16, display: 'flex' }}>
             gsabioinfointernship.github.io
           </span>
         </div>
