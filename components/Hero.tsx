@@ -73,8 +73,9 @@ export default function Hero() {
                 return (
                   <span
                     key={i}
+                    style={{ '--i': i } as React.CSSProperties}
                     className={`flex h-8 w-7 flex-shrink-0 items-center justify-center rounded-sm ${
-                      base ? variantStyle[base] : 'bg-surface text-ink/45'
+                      base ? `msa-var ${variantStyle[base]}` : 'msa-cell bg-surface text-ink/45'
                     }`}
                   >
                     {base ?? ref}
@@ -87,12 +88,7 @@ export default function Hero() {
       </div>
 
       <div className="wrap pb-16 pt-4">
-        <p className="text-sm text-muted">
-          A multiple sequence alignment, the kind of data interns learn to read. Coloured cells
-          differ from the first row.
-        </p>
-
-        <ul aria-label="Partner organizations" className="mt-10 flex flex-wrap items-center gap-3">
+        <ul aria-label="Partner organizations" className="mt-6 flex flex-wrap items-center gap-3">
           {orgs.map((o) => (
             <li key={o.name} className="flex h-20 items-center rounded-lg border border-line bg-white px-5">
               <Image src={o.src} alt={o.name} width={o.w} height={o.h} className="h-12 w-auto" unoptimized />

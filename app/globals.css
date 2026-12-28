@@ -40,6 +40,26 @@
   }
 }
 
+@keyframes msa-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes msa-pulse {
+  0%,
+  12%,
+  100% {
+    transform: none;
+    filter: none;
+  }
+  6% {
+    transform: scale(1.2);
+    filter: brightness(1.2);
+  }
+}
+
 @layer components {
   .wrap {
     @apply mx-auto max-w-7xl px-5 sm:px-8 lg:px-12;
@@ -55,6 +75,22 @@
 
   .btn-line {
     @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-surface;
+  }
+
+  /* Hero alignment: columns appear left to right, then a wave runs across the variants.
+     --i is the column index. Reduced motion is handled by the base rule above. */
+  .msa-cell {
+    animation: msa-in 0.4s ease-out both;
+    animation-delay: calc(var(--i) * 30ms);
+  }
+
+  .msa-var {
+    animation:
+      msa-in 0.4s ease-out both,
+      msa-pulse 5s ease-in-out infinite;
+    animation-delay:
+      calc(var(--i) * 30ms),
+      calc(2.5s + var(--i) * 50ms);
   }
 
   .link {
