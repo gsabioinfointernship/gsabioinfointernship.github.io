@@ -14,7 +14,7 @@ const eligibility = [
 ]
 
 // Static text: update or remove once the window has passed
-const APPLY_URL = 'https://forms.gle/vhzakSicrt7hLEdq9'
+export const APPLY_URL ='https://forms.gle/vhzakSicrt7hLEdq9'
 const dates = [
   ['Applications open', '31 December 2026'],
   ['Applications close', '10 January 2027'],

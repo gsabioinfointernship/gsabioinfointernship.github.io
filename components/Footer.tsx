@@ -22,7 +22,7 @@ const columns: { title: string; items: { label: string; href?: string }[] }[] = 
       { label: 'GNOBB', href: 'https://gnobb.org' },
       { label: 'cBLAST', href: 'https://cblast.du.ac.bd/' },
       { label: 'ASI School of Life' },
-      { label: 'CHIRAL Bangladesh' },
+      { label: 'CHIRAL Bangladesh', href: 'https://chiralbd.github.io/' },
       { label: 'DeepBio Limited', href: 'https://deepbioltd.com/' },
     ],
   },

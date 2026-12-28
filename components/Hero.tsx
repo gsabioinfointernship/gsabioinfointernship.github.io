@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { APPLY_URL } from './Apply'
 
 // Illustrative multiple sequence alignment: one reference, four rows with a few variants.
 const REF = 'ATGGCGTCAGGTACCTTAGCGATCGGCTAAGCTTGCAACGTTAGGCCATGAACGTCTGATTC'
@@ -54,9 +55,9 @@ export default function Hero() {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/#apply" className="btn-solid">
+          <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn-solid">
             Apply for cohort 03
-          </Link>
+          </a>
           <Link href="/#cohort-c02" className="btn-line">
             Meet cohort 02
           </Link>
