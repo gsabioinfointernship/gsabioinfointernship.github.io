@@ -46,7 +46,7 @@ const interns = [
 
 export default function Cohort() {
   return (
-    <Section id="cohort" title="Cohort 01" intro="Five researchers completed the first cohort in 2025, each with an independent research project.">
+    <Section id="cohort" title="Cohort 01" intro="Five researchers, selected from 150+ applications, completed the first cohort in 2025, each with an independent research project.">
       <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         {interns.map((i) => (
           <Person

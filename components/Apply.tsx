@@ -25,7 +25,7 @@ const steps = [
   ['Online application', 'Submit through a Google Form.'],
   ['Shortlist', 'CV and motivation are reviewed.'],
   ['Interview', 'A short online interview.'],
-  ['Offer letter', 'Final selection is confirmed.'],
+  ['Offer letter', 'Only 5 interns are selected.'],
 ]
 
 export default function Apply() {
@@ -41,7 +41,11 @@ export default function Apply() {
             </div>
           ))}
         </dl>
-        <p className="mt-4 max-w-prose leading-relaxed text-muted">
+        <p className="mt-4 max-w-prose font-semibold leading-relaxed">
+          Highly competitive and selective: only 5 interns are selected per cohort. Cohort 01
+          received 150+ applications and Cohort 02 received 165+.
+        </p>
+        <p className="mt-3 max-w-prose leading-relaxed text-muted">
           Applying is free and done through a Google Form. Read who can apply below before you start.
         </p>
         <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn-solid mt-5">

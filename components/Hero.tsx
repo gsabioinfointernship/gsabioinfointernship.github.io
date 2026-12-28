@@ -48,6 +48,10 @@ export default function Hero() {
           The GSA Bioinformatics Internship is a hybrid program in Dhaka. Interns train in genomics,
           transcriptomics and data science, then carry out their own research project with a mentor.
         </p>
+        <p className="mt-4 max-w-2xl text-lg font-semibold leading-relaxed">
+          Highly competitive and selective: only 5 interns per cohort, chosen from 150+
+          applications.
+        </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/#apply" className="btn-solid">
