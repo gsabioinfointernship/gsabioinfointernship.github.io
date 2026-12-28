@@ -1,16 +1,16 @@
 import Section from './Section'
 
 const eligibility = [
-  'Undergraduate or graduate students in biology, biochemistry, bioinformatics, or related fields',
-  'Open to students from any institution in Bangladesh — must be able to attend in-person sessions every Friday and Saturday in Dhaka',
-  'Strong motivation to learn computational biology and data-driven research',
-  'Highly team-oriented and dedicated, with a problem-solving mindset and passion for data-driven biological research',
-  'Basic familiarity with Bash, R, or Python, or willingness to learn',
-  'Access to a personal laptop for online and remote components',
-  'Can commit 15–20 hours/week to lab or computational work (evenings and weekends preferred; flexible during exams)',
-  'Commitment to complete the full 6-month hybrid program',
-  'Willingness to present research progress and participate in weekly meetings',
-  'Must not be engaged with any other organization during the internship — academic thesis work is the only exception',
+  ['Life science student', 'Undergraduate or graduate student in biology, biochemistry, bioinformatics or a related field, at any institution in Bangladesh.'],
+  ['In Dhaka every weekend', 'You must attend in-person sessions every Friday and Saturday in Dhaka.'],
+  ['Serious about research', 'Strong motivation for computational biology and data-driven research.'],
+  ['Team player', 'Team-oriented, dedicated, and a problem solver.'],
+  ['Coding basics', 'Basic familiarity with Bash, R or Python, or the will to learn them.'],
+  ['Your own laptop', 'Required for the online and remote parts of the program.'],
+  ['15–20 hours a week', 'For lab or computational work. Evenings and weekends preferred; flexible during exams.'],
+  ['The full six months', 'You must complete the whole 6-month hybrid program.'],
+  ['Weekly reporting', 'You present your research progress and take part in weekly meetings.'],
+  ['No other commitments', 'You must not be engaged with any other organization during the internship. Academic thesis work is the only exception.'],
 ]
 
 // Static text: update or remove once the window has passed
@@ -54,10 +54,14 @@ export default function Apply() {
       </div>
 
       <h3 className="mt-12 font-display text-xl font-semibold">Who can apply</h3>
+      <p className="mt-2 max-w-prose leading-relaxed text-muted">
+        All ten are required. Check each one before you apply.
+      </p>
       <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
-        {eligibility.map((item) => (
-          <li key={item} className="border-t border-line py-4 leading-relaxed">
-            {item}
+        {eligibility.map(([label, desc]) => (
+          <li key={label} className="border-t border-line py-4">
+            <p className="text-lg font-semibold">{label}</p>
+            <p className="mt-1 leading-relaxed text-muted">{desc}</p>
           </li>
         ))}
       </ul>
