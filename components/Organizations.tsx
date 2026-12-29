@@ -28,7 +28,7 @@ const funders: Org[] = [
   {
     name: 'ASI School of Life',
     abbr: 'ASI',
-    logo: '/logos/asi-wide.png',
+    logo: '/logos/asi-wide.jpg',
     desc: 'An academic institution dedicated to life science education and training, providing foundational and advanced coursework in biology.',
   },
 ]

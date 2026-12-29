@@ -25,7 +25,7 @@ const orgs = [
   { src: '/logos/DeepBioLogo.png', name: 'DeepBio Limited', w: 707, h: 353 },
   { src: '/logos/chiral-wide.jpg', name: 'CHIRAL Bangladesh', w: 800, h: 400 },
   { src: '/logos/GNOBB.png', name: 'GNOBB', w: 225, h: 225 },
-  { src: '/logos/asi-wide.png', name: 'ASI School of Life', w: 877, h: 401 },
+  { src: '/logos/asi-wide.jpg', name: 'ASI School of Life', w: 1060, h: 700 },
   { src: '/logos/cBLAST.jpg', name: 'cBLAST', w: 210, h: 80 },
 ]
 
