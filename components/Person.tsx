@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 export type PersonData = {
   name: string
-  photo: string
+  photo?: string // omitted: initials placeholder
   line1: string // institution or role
   line2?: string // research focus or organisation
   body?: string
@@ -17,14 +17,23 @@ export default function Person({ p }: { p: PersonData }) {
   return (
     <li className="border-t border-line pt-6">
       <div className="flex items-center gap-4">
-        <Image
-          src={p.photo}
-          alt=""
-          width={88}
-          height={88}
-          className="h-[5.5rem] w-[5.5rem] flex-shrink-0 rounded-lg bg-leaf-wash object-cover object-top"
-          unoptimized
-        />
+        {p.photo ? (
+          <Image
+            src={p.photo}
+            alt=""
+            width={88}
+            height={88}
+            className="h-[5.5rem] w-[5.5rem] flex-shrink-0 rounded-lg bg-leaf-wash object-cover object-top"
+            unoptimized
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="flex h-[5.5rem] w-[5.5rem] flex-shrink-0 items-center justify-center rounded-lg bg-leaf-wash font-display text-2xl font-semibold text-leaf"
+          >
+            {p.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}
+          </div>
+        )}
         <div>
           <h3 className="font-display text-xl font-semibold leading-snug">{p.name}</h3>
           <p className="mt-0.5 text-muted">{p.line1}</p>

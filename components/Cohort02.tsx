@@ -33,16 +33,27 @@ const interns = [
   {
     name: 'Tasfia Nawar',
     photo: '/GSA-C02-Internship/Tasfia_Nawar.jpg',
-    // institution and focus not supplied yet; the previous values belonged to another intern
-    institution: '',
+    institution: 'North South University',
+    // focus not supplied yet; the previous value belonged to another intern
     focus: '',
     project: 'Cross-Cohort Meta-Analysis of Acral Melanoma',
+  },
+  // Not formally selected interns: accommodated in this cohort to support BMB, University of Dhaka
+  {
+    name: 'Toewkir Hasan',
+    institution: 'Biochemistry and Molecular Biology, University of Dhaka',
+    focus: 'Affiliate participant',
+  },
+  {
+    name: 'Nipa Mandal',
+    institution: 'University of Dhaka',
+    focus: 'Affiliate participant',
   },
 ]
 
 export default function Cohort02() {
   return (
-    <Section id="cohort-c02" title="Cohort 02" intro="Five researchers selected from 165+ applications in 2026, each now working on an independent research project.">
+    <Section id="cohort-c02" title="Cohort 02" intro="Five researchers selected from 165+ applications in 2026, each now working on an independent research project. Two affiliate participants from the University of Dhaka also join this cohort.">
       <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         {interns.map((i) => (
           <Person
