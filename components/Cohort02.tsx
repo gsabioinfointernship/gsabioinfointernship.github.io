@@ -46,7 +46,7 @@ const interns = [
   },
   {
     name: 'Nipa Mandal',
-    institution: 'University of Dhaka',
+    institution: 'Biochemistry and Molecular Biology, University of Dhaka',
     focus: 'Affiliate participant',
   },
 ]
